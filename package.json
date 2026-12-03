@@ -1,0 +1,13 @@
+{
+  "name": "jessicajaniuk.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node --test 'build/*.test.mjs'",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include='build/goals.mjs' 'build/*.test.mjs'"
+  },
+  "dependencies": {
+    "marked": "^18.4.0"
+  }
+}
