@@ -117,7 +117,12 @@ export function renderPage({ post, sortedPosts, contentHtml, canonicalPath }) {
   <meta property="og:url" content="${url}" />
   <meta property="og:title" content="${escapeHtml(pageTitle)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
-  <meta property="og:image" content="${SITE_URL}/images/profile.jpg" />
+  <meta property="og:site_name" content="Jessica Janiuk" />
+  <meta property="og:image" content="${SITE_URL}/images/social-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jessica Janiuk, @thePunderWoman" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="theme-color" content="#1e1a3a" />
 
