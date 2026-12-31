@@ -37,6 +37,18 @@ Sign-off.
 
 Images go in `images/goals/` and are referenced as `/images/goals/<file>`.
 
+## Link preview image
+
+Every page shares `images/social-card.jpg` (1200×630) as its link preview. To change it, edit
+[build/social-card.html](build/social-card.html) and re-render it, e.g. on macOS from the repo root:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+  --allow-file-access-from-files --window-size=1200,630 --virtual-time-budget=10000 \
+  --screenshot=/tmp/social-card.png "file://$PWD/build/social-card.html"
+sips -s format jpeg -s formatOptions 88 /tmp/social-card.png --out images/social-card.jpg
+```
+
 ## Local development
 
 ```sh

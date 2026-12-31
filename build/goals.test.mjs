@@ -114,6 +114,17 @@ test('renderPage includes title, content, navigation and metadata', () => {
   assert.match(html, /href="\/styles.css"/);
 });
 
+test('renderPage includes the large share image and card tags', () => {
+  const p = post(2026);
+  const html = renderPage({ post: p, sortedPosts: [p], contentHtml: '', canonicalPath: '/goals/2026/' });
+  assert.match(html, /<meta property="og:site_name" content="Jessica Janiuk" \/>/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/jessicajaniuk\.com\/images\/social-card\.jpg" \/>/);
+  assert.match(html, /<meta property="og:image:width" content="1200" \/>/);
+  assert.match(html, /<meta property="og:image:height" content="630" \/>/);
+  assert.match(html, /<meta property="og:image:alt" content="[^"]+" \/>/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image" \/>/);
+});
+
 test('renderPage falls back to a generic description', () => {
   const p = post(2026, 'T', '## Only headings\n');
   const html = renderPage({ post: p, sortedPosts: [p], contentHtml: '', canonicalPath: '/goals/2026/' });
